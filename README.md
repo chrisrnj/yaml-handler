@@ -1,7 +1,7 @@
 # Yaml Handler
 
-A YAML configuration manager that aims to simplify reading and writing of YAML configurations, while being
-independent of any Minecraft modding platform.
+A YAML configuration manager that aims to simplify reading and writing of YAML configurations, while being independent
+of any Minecraft modding platform.
 
 ## Features
 
@@ -28,8 +28,8 @@ having to resort to JSON, and make your mod much simpler to be configured by the
 
 ## Gradle/maven/sbt/leiningen dependency
 
-Yaml Handler can be added as dependency through [jitpack](https://jitpack.io/#chrisrnj/yaml-handler) repository.
-If you are using maven, add this repository and dependency. Latest available
+Yaml Handler can be added as dependency through [jitpack](https://jitpack.io/#chrisrnj/yaml-handler) repository. If you
+are using maven, add this repository and dependency. Latest available
 version: [![](https://jitpack.io/v/chrisrnj/yaml-handler.svg)](https://jitpack.io/#chrisrnj/yaml-handler)
 
 ```xml
