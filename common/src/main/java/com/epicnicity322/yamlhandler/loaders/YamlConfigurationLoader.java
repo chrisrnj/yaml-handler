@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2025 Christiano Rangel
+ * Copyright (c) 2020-2026 Christiano Rangel
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -102,7 +102,7 @@ public class YamlConfigurationLoader implements ConfigurationLoader
     /**
      * The defined serializers for specific types of classes.
      */
-    private final @NotNull CustomSerializer<?>[] customSerializers;
+    private final @NotNull CustomSerializer<?> @NotNull [] customSerializers;
 
     /**
      * Constructs a loader with the <a href="#default-configuration">default options</a>.
@@ -127,7 +127,7 @@ public class YamlConfigurationLoader implements ConfigurationLoader
      * @throws NullPointerException if {@code customSerializers} is {@code null}
      * @since 1.5
      */
-    public YamlConfigurationLoader(@NotNull CustomSerializer<?>... customSerializers)
+    public YamlConfigurationLoader(@NotNull CustomSerializer<?> @NotNull ... customSerializers)
     {
         this('.', 2, DumperOptions.FlowStyle.BLOCK, true, customSerializers);
     }
@@ -195,7 +195,7 @@ public class YamlConfigurationLoader implements ConfigurationLoader
      * @param reader The reader to read the configuration from.
      * @return The loaded configuration.
      * @throws IOException                   If failed to read from this reader.
-     * @throws InvalidConfigurationException If something went wrong while parsing the reader data as yaml.
+     * @throws InvalidConfigurationException If something went wrong while parsing the reader data as YAML.
      * @see #load(Path)
      */
     public @NotNull Configuration load(@NotNull Reader reader) throws IOException, InvalidConfigurationException
@@ -214,7 +214,7 @@ public class YamlConfigurationLoader implements ConfigurationLoader
      *
      * @param path Path of the file holding the configuration to load.
      * @throws IOException                   Thrown if failed to load the configuration.
-     * @throws InvalidConfigurationException If something went wrong while parsing the path contents as yaml.
+     * @throws InvalidConfigurationException If something went wrong while parsing the path contents as YAML.
      * @throws IllegalArgumentException      If the path is a directory or a non-readable file.
      * @see #load(String contents)
      */
@@ -247,7 +247,7 @@ public class YamlConfigurationLoader implements ConfigurationLoader
      * Loads the configuration from the given string.
      *
      * @param contents Configuration string.
-     * @throws InvalidConfigurationException If something went wrong while parsing the string as yaml.
+     * @throws InvalidConfigurationException If something went wrong while parsing the string as YAML.
      */
     public @NotNull Configuration load(@NotNull String contents) throws InvalidConfigurationException
     {
@@ -293,9 +293,20 @@ public class YamlConfigurationLoader implements ConfigurationLoader
     }
 
     @Override
-    public @NotNull CustomSerializer<?>[] getCustomSerializers()
+    public @NotNull CustomSerializer<?> @NotNull [] getCustomSerializers()
     {
         return Arrays.copyOf(customSerializers, customSerializers.length);
+    }
+
+    @Override
+    public @Nullable <T> CustomSerializer<T> getCustomSerializer(@NotNull Class<T> type)
+    {
+        for (CustomSerializer<?> customSerializer : customSerializers) {
+            if (customSerializer != null && customSerializer.type().isAssignableFrom(type))
+                //noinspection unchecked
+                return (CustomSerializer<T>) customSerializer;
+        }
+        return null;
     }
 
     @Override
